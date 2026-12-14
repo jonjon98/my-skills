@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Symlink every skill in ./skills into the global skill directories.
+# Symlink every skill in ./skills into the global skill directories, and the
+# git hooks in ./hooks into ~/.claude/hooks (registered in ~/.claude/settings.json).
 #   ~/.agents/skills/<name> -> <this repo>/skills/<name>
 #   ~/.claude/skills/<name> -> ../../.agents/skills/<name>
 # Safe to re-run. Existing real folders are left alone.
@@ -24,6 +25,14 @@ for dir in "$repo"/skills/*/; do
   link "$repo/skills/$name" "$agents/$name"
   link "../../.agents/skills/$name" "$claude/$name"
 done
+
+# Git hooks: link each script into ~/.claude/hooks and register it in settings.json.
+mkdir -p "$HOME/.claude/hooks"
+for script in "$repo"/hooks/*.py; do
+  case "$(basename "$script")" in test_*) continue ;; esac
+  link "$script" "$HOME/.claude/hooks/$(basename "$script")"
+done
+python3 "$repo/scripts/register-hooks.py"
 
 # task-memory: choose where task progress is stored (written to the skill's config.env).
 # Set TASK_MEMORY_DIR to skip the prompt. An existing config.env is kept.
