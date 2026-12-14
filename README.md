@@ -19,7 +19,7 @@ Requires git and Node.js (for `npx`).
    ```bash
    git clone <this-repo-url> ~/Developer/my-skills
    ```
-2. **Link my skills** into both global skill folders. The script is safe to re-run and skips any real folder already in the way. It also asks where task-memory should store tasks and saves the answer to `skills/task-memory/config.env` (git-ignored, kept on re-runs). Set `TASK_MEMORY_DIR` to skip the prompt:
+2. **Link my skills** into both global skill folders, and the git hooks in `hooks/` into `~/.claude/hooks`, registered in `~/.claude/settings.json`. The hooks enforce the commit format, block `git add -A`, ask before pushing to the default branch or force-pushing, and block AI attribution in PR bodies; `python3 -m unittest discover -s hooks` tests them. The script is safe to re-run and skips any real folder already in the way. It also asks where task-memory should store tasks and saves the answer to `skills/task-memory/config.env` (git-ignored, kept on re-runs). Set `TASK_MEMORY_DIR` to skip the prompt:
    ```bash
    TASK_MEMORY_DIR=~/Developer/task-memory ~/Developer/my-skills/install.sh
    ```
