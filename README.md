@@ -94,7 +94,7 @@ Installed with the skills CLI. The install record lives in `~/.agents/.skill-loc
 
 | Skill | What it does |
 | --- | --- |
-| [chief-of-staff](https://github.com/mattpocock/skills/tree/main/skills/in-progress/chief-of-staff) | Pursue a long-running goal in a single session by co-ordinating subagents. |
+| [chief-of-staff](https://github.com/mattpocock/skills/tree/main/skills/in-progress/chief-of-staff) | Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread. |
 | [claude-handoff](https://github.com/mattpocock/skills/tree/main/skills/in-progress/claude-handoff) | Hand the current conversation off to a fresh background agent that picks up the work immediately. |
 | [loop-me](https://github.com/mattpocock/skills/tree/main/skills/in-progress/loop-me) | Grill me about specs for the workflows I want to build, within this workspace. |
 | [setup-ts-deep-modules](https://github.com/mattpocock/skills/tree/main/skills/in-progress/setup-ts-deep-modules) | Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. |
@@ -107,8 +107,6 @@ Installed with the skills CLI. The install record lives in `~/.agents/.skill-loc
 | Skill | What it does |
 | --- | --- |
 | [git-guardrails-claude-code](https://github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code) | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. |
-| [migrate-to-shoehorn](https://github.com/mattpocock/skills/tree/main/skills/misc/migrate-to-shoehorn) | Migrate test files from `as` type assertions to @total-typescript/shoehorn. |
-| [scaffold-exercises](https://github.com/mattpocock/skills/tree/main/skills/misc/scaffold-exercises) | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. |
 | [setup-pre-commit](https://github.com/mattpocock/skills/tree/main/skills/misc/setup-pre-commit) | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. |
 
 #### productivity
